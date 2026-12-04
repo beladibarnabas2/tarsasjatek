@@ -8,7 +8,7 @@ const getGames = async () => {
 const createGames = async (game) => {
     const response = await fetch(API_URL, {
         method: "POST",
-        headers: {"Content-Type":"application/json"},
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(game)
     });
     return response.json();
