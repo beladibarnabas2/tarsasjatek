@@ -20,7 +20,7 @@ export default {
             this.games = await getGames();
         },
         async submitCreateGames() {
-            await createGames();
+            await createGames(this.newGame);
             this.loadGames();
         },
         async removeGame(id){
@@ -34,15 +34,24 @@ export default {
 }
 </script>
 <template>
+
+<h2>Társasjáték Klub</h2>
+
+<h4>Új társasjáték felvétele</h4>
 <form @submit.prevent="submitCreateGames">
     <label for="title">Játék címe</label>
-    <input type="text" name="title">
+    <input v-model="newGame.title" type="text" name="title" required>
     
     <label for="category">Kategória</label>
-    <input type="text" name="category">
+    <input v-model="newGame.category" type="text" name="category" required>
     
     <label for="image">Borítókép URL címe</label>
-    <input type="text" name="image">
+    <input v-model="newGame.image" type="text" name="image" required>
+
+    <hr>
+
+    <input v-model="newGame.isAvailable" type="checkbox" name="isAvailable" required>
+    <label for="isAvailable">Jelenleg elérhető/kölcsönözhető</label>
 
     <button type="submit">Játék mentése</button>
 </form>
